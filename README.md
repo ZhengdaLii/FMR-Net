@@ -7,12 +7,6 @@ FMR-Net is a lightweight encoder–decoder network that predicts a lesion probab
 
 ## Architecture
 
-```text
-           ┌─────────── Skip connections ────────────┐
-           │                                         ▼
-Image → Encoder (FDSA) → Multi-scale bottleneck → Decoder → SGMR → Head → Lesion map
-```
-
 **Frequency-inspired Decoupled Semantic–Boundary Attention (FDSA).** Local averaging captures broad regional patterns. Subtracting the local average from the original feature map isolates finer variations, including lesion contours and texture. Separate branches process these features before fusion.
 
 **Semantic-guided Morphological Reconstruction (SGMR).** The decoder compares local features with a global semantic reference derived from the same image. These differences guide morphological refinement around potential gaps, holes and irregular contours before prediction.
@@ -23,6 +17,6 @@ Image → Encoder (FDSA) → Multi-scale bottleneck → Decoder → SGMR → Hea
 
 ## Model complexity
 
-| Input resolution | Parameters (M) | FLOPs (G) |
-|:----------------:|---------------:|----------:|
-| 256 × 256 | 0.06 | 0.07 |
+| Parameters (M) | FLOPs (G) |
+|---------------:|----------:|
+| 0.06 | 0.07 |
